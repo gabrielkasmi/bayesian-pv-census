@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "bayesian-pv-census: turn a detector's output into a census, then audit a register against it"
+message: "If you use this software, please cite both the software and the paper it implements."
+type: software
+authors:
+  - family-names: Kasmi
+    given-names: Gabriel
+    email: gabkasmi@gmail.com
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/gabrielkasmi/bayesian-pv-census"
+abstract: >-
+  Reference implementation of the statistical core of a registry-audit protocol:
+  Beta posteriors on detector precision and recall, propagation to a corrected
+  quantity, a credible-interval decision rule against a reported value, a
+  specification battery and its hard core, a closed-form annotation budget, and
+  the cost of forming the correction factor at a coarser spatial scale. Ships
+  the paper's French dataset, 93 reporting units, as a demo.
+references:
+  - type: article
+    title: "Auditing photovoltaic registries with remote sensing"
+    authors:
+      - family-names: Kasmi
+        given-names: Gabriel
+    journal: Joule
+    year: 2026
