@@ -1,5 +1,11 @@
 # bayesian-pv-census
 
+[![DOI](https://zenodo.org/badge/1333212678.svg)](https://doi.org/10.5281/zenodo.21921771)
+[![PyPI](https://img.shields.io/pypi/v/bayesian-pv-census.svg)](https://pypi.org/project/bayesian-pv-census/)
+[![Python](https://img.shields.io/pypi/pyversions/bayesian-pv-census.svg)](https://pypi.org/project/bayesian-pv-census/)
+[![tests](https://github.com/gabrielkasmi/bayesian-pv-census/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrielkasmi/bayesian-pv-census/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Turn a detector's raw count into a census with credible intervals, then audit a register against it.**
 
 A detector that finds objects in imagery misses some and invents others, at rates

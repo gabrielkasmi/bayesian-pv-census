@@ -9,8 +9,11 @@ authors:
     orcid: "https://orcid.org/0000-0002-7774-4302"
     affiliation: "Mines Paris-PSL"
 version: 0.1.0
+date-released: "2026-08-13"
 license: MIT
+doi: "10.5281/zenodo.21921771"
 repository-code: "https://github.com/gabrielkasmi/bayesian-pv-census"
+url: "https://pypi.org/project/bayesian-pv-census/"
 abstract: >-
   Reference implementation of the statistical core of a registry-audit protocol:
   Beta posteriors on detector precision and recall, propagation to a corrected
