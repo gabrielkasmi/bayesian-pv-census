@@ -14,7 +14,7 @@ with a raw total and a validation sample — a department, a grid cell, a utilit
 service area. `raw` is whatever you chose to count: installed capacity, number of
 installations, roof area.
 
-This is the statistical core of Kasmi et al. (2026), *Joule*, extracted as a
+This is the statistical core of *Nationally Consistent, Locally Incomplete: A Bayesian Remote-Sensing Audit of Rooftop Photovoltaic Registries* (Kasmi et al., 2026, pending peer review) , extracted as a
 library. Every public function corresponds to a named component of the paper.
 
 ## Install
