@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: pip install -e '.[dev]'
+
+      - name: Test
+        # 4 tests are skipped here and that is expected: they reproduce the
+        # published audit flags, which need reference values whose
+        # redistribution is not ours to grant. See issue #1. Everything that
+        # does not depend on them runs, including the national estimate.
+        run: pytest -q
+
+      - name: Check the restricted data never entered the build
+        run: |
+          pip install build
+          python -m build --outdir /tmp/dist .
+          if find /tmp/dist -name '*reported*' | grep -q .; then
+            echo "restricted reference values found in the artefacts"; exit 1
+          fi
+          python - <<'PY'
+          import glob, tarfile, zipfile
+          names  = zipfile.ZipFile(glob.glob('/tmp/dist/*.whl')[0]).namelist()
+          names += tarfile.open(glob.glob('/tmp/dist/*.tar.gz')[0]).getnames()
+          leaked = [n for n in names if 'reported' in n]
+          assert not leaked, leaked
+          print('artefacts clean')
+          PY
