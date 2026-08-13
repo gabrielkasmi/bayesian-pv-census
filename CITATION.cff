@@ -6,6 +6,8 @@ authors:
   - family-names: Kasmi
     given-names: Gabriel
     email: gabkasmi@gmail.com
+    orcid: "https://orcid.org/0000-0002-7774-4302"
+    affiliation: "Mines Paris-PSL"
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/gabrielkasmi/bayesian-pv-census"

@@ -1,0 +1,29 @@
+{
+  "title": "bayesian-pv-census: turn a detector's output into a census, then audit a register against it",
+  "description": "Reference implementation of the statistical core of a registry-audit protocol: Beta posteriors on detector precision and recall, propagation to a corrected quantity, a credible-interval decision rule against a reported value, a specification battery and its hard core, a closed-form annotation budget, and the cost of forming the correction factor at a coarser spatial scale. Nothing in the package is specific to photovoltaics or to France.",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Kasmi, Gabriel",
+      "affiliation": "Mines Paris-PSL",
+      "orcid": "0000-0002-7774-4302"
+    }
+  ],
+  "keywords": [
+    "remote sensing",
+    "bayesian inference",
+    "measurement error",
+    "official statistics",
+    "photovoltaics",
+    "registry audit"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/gabrielkasmi/bayesian-pv-census",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
