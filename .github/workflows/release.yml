@@ -1,0 +1,62 @@
+name: release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  # The whole point of splitting this in two: a release that fails its own
+  # regression tests never reaches the index.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+
+      - name: Refuse to publish the restricted reference values
+        run: |
+          python - <<'PY'
+          import glob, tarfile, zipfile
+          names  = zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()
+          names += tarfile.open(glob.glob('dist/*.tar.gz')[0]).getnames()
+          leaked = [n for n in names if 'reported' in n]
+          assert not leaked, f"restricted data in the artefacts: {leaked}"
+          print("artefacts clean")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write        # required for trusted publishing; no token needed
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
