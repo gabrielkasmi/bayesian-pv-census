@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bayesian-pv-census"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a detector's output into a census with credible intervals, then audit a register against it"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -42,15 +42,9 @@ Paper = "https://doi.org/10.5281/zenodo.21534856"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bayesian_pv_census"]
-# The audited reference values belong to the French transmission system
-# operator; redistributing them is not ours to grant. Excluded from both
-# artefacts until that clearance arrives, at which point deleting these two
-# lines and bumping the version is the whole change.
-exclude = ["src/bayesian_pv_census/data/france_2024_reported.csv"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "README.md", "CITATION.cff", "SPEC.md", "LICENSE"]
-exclude = ["src/bayesian_pv_census/data/france_2024_reported.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

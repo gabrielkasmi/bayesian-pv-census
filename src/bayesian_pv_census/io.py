@@ -10,7 +10,7 @@ import pandas as pd
 from .datatypes import UnitRecord
 
 __all__ = ["read_units_csv", "units_from_dataframe", "units_to_dataframe",
-           "load_demo", "has_reported_values", "DEMO_PATH", "REPORTED_PATH"]
+           "load_demo", "has_reported_values", "DEMO_PATH"]
 
 REQUIRED = ["unit_id", "raw", "precision_tp", "precision_fp",
             "recall_tp", "recall_fn"]
@@ -35,14 +35,6 @@ ALIASES: dict[str, tuple[str, ...]] = {
 }
 
 DEMO_PATH = Path(__file__).parent / "data" / "france_2024.csv"
-
-#: The reference values audited in the paper come from the French transmission
-#: system operator's grid-connection registry, whose redistribution is not the
-#: authors' to grant. They live in a sidecar file that is picked up
-#: automatically when present and simply absent otherwise, so the package can
-#: be released before that clearance arrives without shipping placeholder
-#: numbers that would look like data.
-REPORTED_PATH = Path(__file__).parent / "data" / "france_2024_reported.csv"
 
 
 def _canonicalise(df: pd.DataFrame) -> pd.DataFrame:
@@ -113,13 +105,14 @@ def units_to_dataframe(units: list[UnitRecord]) -> pd.DataFrame:
 
 
 def has_reported_values() -> bool:
-    """Whether the audited reference values are available in this installation.
+    """Whether the audited reference values are present in the shipped demo data.
 
-    They ship only once their source has cleared redistribution. Without them
-    every estimation function still works; only :func:`evaluate` and the audit
-    built on it have nothing to compare against.
+    They ship as of 0.2.0, once the French transmission system operator
+    cleared redistribution of its grid-connection registry. Kept for backward
+    compatibility with releases where the column was absent; every
+    installation of this release returns ``True``.
     """
-    return REPORTED_PATH.exists()
+    return "reported_value" in pd.read_csv(DEMO_PATH, nrows=0).columns
 
 
 def load_demo(as_dataframe: bool = False, warn_if_incomplete: bool = True):
@@ -141,23 +134,12 @@ def load_demo(as_dataframe: bool = False, warn_if_incomplete: bool = True):
     capacity, and shipping a count column would imply a quantity that was never
     audited.
 
-    ``reported_value`` is present only when the sidecar file of :data:`REPORTED_PATH`
-    is installed; see :func:`has_reported_values`. Nothing is substituted for it
-    when it is missing, because a column of plausible-looking placeholders is
-    worse than an absent one.
+    ``reported_value`` ships as of 0.2.0: the audited reference from the French
+    transmission system operator's grid-connection registry. ``warn_if_incomplete``
+    is kept for backward compatibility with releases where the column was absent
+    and has no effect now that it always ships.
 
     Returns the unit records, or the table with ``as_dataframe=True``.
     """
     df = pd.read_csv(DEMO_PATH, dtype={"unit_id": str})
-
-    if has_reported_values():
-        reported = pd.read_csv(REPORTED_PATH, dtype={"unit_id": str})
-        df = df.merge(reported, on="unit_id", how="left")
-    elif warn_if_incomplete:
-        warnings.warn(
-            "the audited reference values are not installed, so this dataset "
-            "supports estimation but not the audit. See load_demo.__doc__.",
-            stacklevel=2,
-        )
-
     return df if as_dataframe else units_from_dataframe(df)

@@ -32,15 +32,24 @@ jobs:
       - run: python -m build
       - run: python -m twine check dist/*
 
-      - name: Refuse to publish the restricted reference values
+      - name: Confirm the audited reference values are in the release artefacts
         run: |
+          pip install pandas
           python - <<'PY'
-          import glob, tarfile, zipfile
-          names  = zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()
-          names += tarfile.open(glob.glob('dist/*.tar.gz')[0]).getnames()
-          leaked = [n for n in names if 'reported' in n]
-          assert not leaked, f"restricted data in the artefacts: {leaked}"
-          print("artefacts clean")
+          import glob, tarfile, zipfile, io
+          import pandas as pd
+
+          whl = zipfile.ZipFile(glob.glob('dist/*.whl')[0])
+          demo_name = next(n for n in whl.namelist() if n.endswith('data/france_2024.csv'))
+          df = pd.read_csv(io.BytesIO(whl.read(demo_name)))
+          assert 'reported_value' in df.columns, 'reported_value missing from the wheel demo data'
+
+          tar = tarfile.open(glob.glob('dist/*.tar.gz')[0])
+          sdist_name = next(n for n in tar.getnames() if n.endswith('data/france_2024.csv'))
+          df = pd.read_csv(io.BytesIO(tar.extractfile(sdist_name).read()))
+          assert 'reported_value' in df.columns, 'reported_value missing from the sdist demo data'
+
+          print("artefacts carry the audited reference values")
           PY
 
       - uses: actions/upload-artifact@v4

@@ -8,8 +8,8 @@ authors:
     email: gabkasmi@gmail.com
     orcid: "https://orcid.org/0000-0002-7774-4302"
     affiliation: "Mines Paris-PSL"
-version: 0.1.0
-date-released: "2026-08-13"
+version: 0.2.0
+date-released: "2026-09-11"
 license: MIT
 doi: "10.5281/zenodo.21921771"
 repository-code: "https://github.com/gabrielkasmi/bayesian-pv-census"

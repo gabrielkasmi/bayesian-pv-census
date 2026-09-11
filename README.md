@@ -63,29 +63,14 @@ correct_batch(units, prior="empirical_bayes")["corrected_mean"].sum()
 
 `load_demo()` returns the 93 continental French reporting units behind the
 published audit: detected rooftop capacity below 36 kWp, the manual validation
-counts (31,853 annotations), and the size-weighted rates of specification B.
+counts (31,853 annotations), the size-weighted rates of specification B, and
+the reference values under audit from the French transmission system
+operator's grid-connection registry, whose redistribution RTE cleared for
+this release.
 
-**One column is not yet included.** The reference values under audit are the
-French transmission system operator's grid-connection registry, and
-redistributing them is not ours to grant. Until that clearance arrives the demo
-supports estimation but not the audit, `load_demo()` says so, and
-`has_reported_values()` reports it:
-
-```python
-from bayesian_pv_census import has_reported_values
-has_reported_values()   # False in this release
-```
-
-Nothing is substituted in the meantime. A column of plausible-looking
-placeholders would be indistinguishable from data at a glance, and reproducing a
-published audit against invented references is worse than not reproducing it. The
-four regression tests that need the column are skipped rather than weakened, so
-the skip count in `pytest` is the honest signal. The national estimate above
-needs no reference value and is checked in every release.
-
-Once the column ships, the full battery reproduces the paper: 25 units
-under-reported and 8 over-reported under specification A, an 18-unit hard core
-and a 7-unit negative control.
+The full battery reproduces the paper: 25 units under-reported and 8
+over-reported under specification A, an 18-unit hard core and a 7-unit
+negative control.
 
 Installation counts are deliberately absent for a different reason. The audit in
 the paper is about capacity; shipping a count column would imply a quantity that

@@ -5,8 +5,3 @@ build/
 .pytest_cache/
 .venv/
 venv/
-
-# Audited reference values from the French transmission system operator.
-# Redistribution is pending their clearance; see issue #1. Remove this entry,
-# drop the file back in, and bump the minor version once it is granted.
-src/bayesian_pv_census/data/france_2024_reported.csv
